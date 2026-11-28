@@ -1,0 +1,74 @@
+{
+  "entities": [
+    {
+      "name": "PERSON",
+      "attributes": [
+        {"name": "id", "identifier": true},
+        {"name": "name"},
+        {"name": "birth_date"}
+      ]
+    },
+    {
+      "name": "STUDENT",
+      "attributes": [
+        {"name": "enrollment_year"},
+        {"name": "email"}
+      ]
+    },
+    {
+      "name": "PROFESSOR",
+      "attributes": [
+        {"name": "salary"}
+      ]
+    },
+    {
+      "name": "COURSE",
+      "attributes": [
+        {"name": "code", "identifier": true},
+        {"name": "title"},
+        {"name": "credits"}
+      ]
+    },
+    {
+      "name": "DEPARTMENT",
+      "attributes": [
+        {"name": "name", "identifier": true},
+        {"name": "building"}
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "ENROLLS",
+      "attributes": [{"name": "grade"}],
+      "participations": [
+        {"entity": "STUDENT", "cardinality": "0_N"},
+        {"entity": "COURSE", "cardinality": "0_N"}
+      ]
+    },
+    {
+      "name": "TEACHES",
+      "participations": [
+        {"entity": "PROFESSOR", "cardinality": "1_N"},
+        {"entity": "COURSE", "cardinality": "0_N"}
+      ]
+    },
+    {
+      "name": "BELONGS_TO",
+      "participations": [
+        {"entity": "PROFESSOR", "cardinality": "1_1"},
+        {"entity": "DEPARTMENT", "cardinality": "1_N"}
+      ]
+    },
+    {
+      "name": "RUNS",
+      "participations": [
+        {"entity": "DEPARTMENT", "cardinality": "1_N"},
+        {"entity": "COURSE", "cardinality": "0_N"}
+      ]
+    }
+  ],
+  "generalizations": [
+    {"parent": "PERSON", "type": "t_e", "children": ["STUDENT", "PROFESSOR"]}
+  ]
+}
