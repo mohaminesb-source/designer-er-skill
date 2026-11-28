@@ -1,6 +1,6 @@
 # designer-er skill
 
-Generate `.er` files for the revived designER site (`index.html` here).
+Generate `.er` file for [designER](https://designer.designerdb.io/)
 
 ## Contents
 
